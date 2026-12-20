@@ -16,7 +16,7 @@ description: >-
   interfaces, or SaaS consoles—especially to replace rigid white-card stacks,
   pasted-on stickers, sluggish transitions, emoji icons, and AI slop.
 metadata:
-  version: "5.0.0"
+  version: "5.0.1"
   priority: 10
   sources:
     - "https://www.zcool.com.cn/"
@@ -42,6 +42,14 @@ metadata:
   promptSignals:
     phrases:
       - "UI设计"
+      - "界面设计"
+      - "App设计"
+      - "首页"
+      - "登录页"
+      - "仪表盘"
+      - "落地页"
+      - "写个页面"
+      - "设计参考"
       - "改版"
       - "去除AI味"
       - "像人类设计师"
@@ -114,11 +122,18 @@ retrieval:
 
 ## 二、5 步「先构图、后系统」主创设计工作流
 
-### Step 1：定焦调研 + 首屏减法 + 强制 3 方向 2D 构图发散（最关键一步！）
-先看真图再想构图，严禁直接画脑中第一反应的标准垂直列表（详见 [2d-spatial-composition.md](./references/2d-spatial-composition.md) 与 [competitor-multimodal-research.md](./references/competitor-multimodal-research.md)）：
-1. **多源视觉与组件吸收**：优先看**站酷网 (`zcool.com.cn`)** 与 **美叶 (`meiye.art`)** 真实大厂截屏 `3–6` 张，辅以 **Mobbin** 校真实流程、**Dribbble** 吸材质与微动效灵感（禁抄空壳假数据）；组件与 AI 交互按需查阅 [component-ecosystems-distilled.md](./references/component-ecosystems-distilled.md)（**Bencho / Beautiful UI / beUI / AI Elements / Generative Loaders / shadcn/ui**）。
-2. **首屏信息减法（留 3 藏 7）**：立刻把**系统权限条**（悬浮窗/通知/截屏状态）、模型切换器、分组管理等工程配置藏入顶角微入口或二级抽屉，严禁横摆首屏前 30%；首屏只留 `3–5` 组高情绪内容，给**唯一视觉主角留足屏宽 65–100%、屏高 35–55% 舞台**。
-3. **强制发散 3 套异构 2D 构图草案**（至少 2 套禁止标准垂直 `flex-col` 堆叠），从中选定 **1–2 种非垂直 2D 空间语法** + **1 种主导拓扑（T1–T8）**：
+### Step 1：前置看图硬门禁 + 首屏减法 + 强制 3 方向 2D 构图发散（未过门禁禁止写第一行 UI 代码！）
+
+**硬性前置门禁（Hard Gate，绝不默默跳过）**：
+- **必须触发**：凡是**新建页面、从 0 到 1 设计、切换新业务品类（哪怕同一对话里批量追加新品类，或用户说“直接写 HTML / 再做几个”）或整页改版**，在调用 `write_file` / `edit_file` 写第一行 UI 代码或画第一笔设计稿前，**必须先用浏览器工具（如 `browser` 子代理 / Playwright / Chrome DevTools）打开真实参考站点截屏，并用多模态读图工具（如 `read_file`）亲自查看 `3–6` 张真实设计图**。
+- **核心参考源（聚焦高质量主力站，不堆砌杂乱免登录替代站）**：首选 **美叶 (`meiye.art/app`, `meiye.art/inspiration`)**、**站酷网 (`zcool.com.cn`)** 与 **Mobbin (`mobbin.com`)**，按需辅以 **Bencho (`bencho.dev/blocks`) / Dribbble** 校组件手感（组件规范见 [component-ecosystems-distilled.md](./references/component-ecosystems-distilled.md)）。
+- **遇登录墙先请用户登录（禁止默默放弃或偷换离线记忆）**：打开美叶、站酷或 Mobbin 若弹出登录页或受限提示，**不要默默改道去逛杂站，也不要假装看过直接开写**。立刻暂停并请用户在当前打开的浏览器窗口完成登录（保持原标签页不断开），登录完成后继续抓取高清截屏并看图拆解；绝不尝试自动绕过登录或验证码。仅当用户明确表示“先不登录/跳过参考”，或当前环境确实无浏览器工具时，才诚实说明原因，优先请用户贴入 `1–3` 张参考图，或获确认后再以内置离线案例库兜底。
+- **解锁编码凭证**：动笔前必须先产出简短的 **《参考图吸收记录》**（列出本次实际打开的 `URL`、截屏路径或用户提供参考图，以及亲眼看图提炼的 `3` 条具体视觉/交互决策），未产出前严禁写 UI 代码。
+- **唯一豁免场景**：同一页面内的**局部微调**（改字号、修换行、调间距、换文案、补单个图标）可直接跳过重开浏览器。
+
+完成看图吸收后，立刻执行构图减法与发散（详见 [2d-spatial-composition.md](./references/2d-spatial-composition.md) 与 [competitor-multimodal-research.md](./references/competitor-multimodal-research.md)）：
+1. **首屏信息减法（留 3 藏 7）**：立刻把**系统权限条**（悬浮窗/通知/截屏状态）、模型切换器、分组管理等工程配置藏入顶角微入口或二级抽屉，严禁横摆首屏前 30%；首屏只留 `3–5` 组高情绪内容，给**唯一视觉主角留足屏宽 65–100%、屏高 35–55% 舞台**。
+2. **强制发散 3 套异构 2D 构图草案**（至少 2 套禁止标准垂直 `flex-col` 堆叠），从中选定 **1–2 种非垂直 2D 空间语法** + **1 种主导拓扑（T1–T8）**：
    - `G1` **Z 轴景深三明治**（全出血场景/巨字 → 半透磨砂层 → 抠图主体/破框角色前压）
    - `G2` **极坐标与有机聚合场**（同心雷达盘、贴合主角弯弧刻度盘、变径立体高光气泡群）
    - `G3` **负边距实体叠卡与微倾纸感**（Folder Stack 彩色标签耳负边距叠压、`-4°/+3°` 微倾便签、扇形轮播）
@@ -150,7 +165,7 @@ retrieval:
 ### Step 5：4–6 轮多 Agent 盲测收敛（创意总监 P0 否决 + 艺术重叠豁免）
 完整协议见 [multi-agent-ui-review.md](./references/multi-agent-ui-review.md)：
 - 每轮跑自动化检测（`lint` / `audit_ui_craft.py`）并导出最新高清图（含 DS 规范板），交由 3 位独立盲测审查员（① 创意与视觉总监、② 交互与人体工学官、③ 像素与规范质检员）交叉验收 `4–6` 轮；
-- **Round 1 创意总监 P0 一票否决关**：命中“纯一维 `flex-col` 直筒堆砌毫无 2D 构图”“消费首屏 70%+ 纯白卡片汤”“主角小于屏高 35%”“系统权限条占首屏前 30%”“全屏 0 定制签名控件”任意一条，直接判 `P0` 推倒重构；
+- **Round 1 创意总监 P0 一票否决关**：命中“新建页面/新品类/大改版却跳过真实看图调研且未获用户豁免”“纯一维 `flex-col` 直筒堆砌毫无 2D 构图”“消费首屏 70%+ 纯白卡片汤”“主角小于屏高 35%”“系统权限条占首屏前 30%”“全屏 0 定制签名控件”任意一条，直接判 `P0` 推倒重构；
 - **有意图艺术重叠豁免**：审查员与重叠检测必须放行 Folder Stack 叠耳、前景压巨字、破框角色、微倾交叠纸卡与右破屏出血，只严拦“文字撞文字/按钮热区冲突/底栏压死末行”。
 - **硬收敛条件**：至少 `4` 轮检测，达成 **自动化 `0` Error + `0` P0 + `0` P1 + 三方综合分 `>= 9.0/10`** 方可交付。
 
@@ -169,4 +184,4 @@ retrieval:
 | [asset-generation-pipeline.md](./references/asset-generation-pipeline.md) | 生图必要性 4 问、容器融入防强贴贴纸（`PropWell` / 边角裁切）与 Alpha 质检 | **决定生图时必读** |
 | [interaction-and-feature-logic.md](./references/interaction-and-feature-logic.md) | 注意力预算、容器选型、防误触逻辑与 6 种运行态托底 | **Step 4 交互推演必读** |
 | [multi-agent-ui-review.md](./references/multi-agent-ui-review.md) | **4–6 轮盲测收敛、创意总监 P0 否决关与有意图艺术重叠豁免法则** | **Step 5 每次验收必读** |
-| [case-library-mobile.md](./references/case-library-mobile.md) / [case-library-web.md](./references/case-library-web.md) / [platform-cases-and-systems.md](./references/platform-cases-and-systems.md) | 离线多端案例库与外部 16 大设计系统外链速查 | 无网或按需找灵感查阅 |
+| [case-library-mobile.md](./references/case-library-mobile.md) / [case-library-web.md](./references/case-library-web.md) / [platform-cases-and-systems.md](./references/platform-cases-and-systems.md) | 离线多端案例库与外部 16 大设计系统外链速查 | **仅无浏览器环境或用户明示跳过登录时兜底** |
